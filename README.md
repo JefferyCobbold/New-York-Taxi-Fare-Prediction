@@ -1,105 +1,66 @@
-### Business Objective
+# Taxi Fare Prediction using Multiple Linear Regression
 
-The objectives of this project were to:
+## Business Objective
+- Predict taxi fares using trip-level features.  
+- Identify key factors driving higher fares.  
+- Provide insights for pricing strategy, demand forecasting, and fleet optimization.  
 
- Predict taxi fare amounts using trip-level features.
+## Dataset
+Includes historical taxi trips with features such as:  
+- `VendorID`, `passenger_count`, `RatecodeID`  
+- `mean_distance`, `mean_duration`, `rush_hour`  
+- Pickup & drop-off timestamps  
 
- Identify key variables that contribute to higher taxi fares.
+Derived features (average distance, duration, rush-hour indicators) were used to enhance predictive power.  
 
- Provide insights that can support pricing strategy, demand forecasting, and operational planning.
+## Tools & Technologies
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Jupyter Notebook  
 
- ### Dataset Description
+## Methodology
+1. **Data Preparation** – Cleaned data and engineered features.  
+2. **Exploratory Data Analysis** – Identified distance and duration as key fare drivers.  
+3. **Model Development** – Multiple Linear Regression (`LinearRegression`) on training/testing split.  
+4. **Evaluation Metrics** – R², MAE, MSE, RMSE; interpreted feature impacts.  
 
-The dataset consists of historical taxi trip records and includes features such as:
+## Key Insights
+- Trip distance and duration are the strongest predictors of fare.  
+- Rush-hour trips generally yield higher fares.  
+- Passenger count and vendor have minimal impact.  
 
-VendorID
+## Results & Model Performance
+The scatter plot below shows actual vs predicted fares on the test dataset. Points closely aligned with the red diagonal line indicate accurate predictions.  
+  
 
-passenger_count
-
-mean_distance
-
-mean_duration
-
-rush_hour
-
-RatecodeID
-
-Pickup and drop-off timestamps
-
-Derived features such as average trip distance, average duration, and rush-hour indicators were used to improve predictive performance.
-
-### Tools and Technologies
-
-Python
-
-Pandas, NumPy
-
-Matplotlib, Seaborn
-
-Scikit-learn
-
-Jupyter Notebook
-
-### Methodology
-
-Data Preparation
-
-Cleaned and preprocessed taxi trip data.
-
-Engineered features such as mean trip distance, mean duration, and rush-hour indicators.
-
-Exploratory Data Analysis
-
-Examined relationships between fare amount and trip characteristics.
-
-Identified distance- and duration-related variables as strong predictors.
-
-Model Development
-
-Implemented a Multiple Linear Regression model using LinearRegression.
-
-Split data into training and testing sets.
-
-Model Evaluation
-
-Evaluated model performance using:
-
-R² score
-
-Mean Squared Error (MSE)
-
-Root Mean Squared Error (RMSE)
-
-Mean Absolute Error (MAE)
-
-Analyzed model coefficients to interpret feature impact on fare values.
-
-Key Insights
-
-Mean trip distance and mean trip duration were the strongest drivers of higher fare amounts.
-
-Trips occurring during rush hours tended to produce higher fares.
-
-Passenger count and vendor-related variables had comparatively smaller influence on fare prediction.
-
-<img width="535" height="550" alt="image" src="https://github.com/user-attachments/assets/a3ef42a2-6e28-407c-b750-06e429a283d9" />
+<img width="535" height="550" alt="image" src="https://github.com/user-attachments/assets/b114ace7-5c40-486a-aea1-e49c1819b1a7" />
 
 
+**Model Metrics:**  
+- R²: 0.868 → 87% of fare variation explained by the model  
+- MAE: 2.13 → Average prediction error of \$2.13  
+- MSE: 14.33 → Mean squared deviation from actual fares  
+- RMSE: 3.79 → Typical prediction deviation under \$4  
 
-Business Recommendations
+These results demonstrate that the model reliably captures key fare drivers and produces accurate predictions.  
 
-Focus pricing optimization strategies around distance and duration.
+## Recommendations
+- Optimize pricing around trip distance and duration.  
+- Focus fleet and resources during rush hours for higher revenue.  
+- Use predictive modeling to forecast high-value trips and improve operational planning.  
 
-Anticipate higher revenue during peak (rush-hour) periods.
+## Future Work
+- Explore non-linear and ensemble models for improved accuracy.  
+- Incorporate additional features such as traffic, weather, and passenger count.  
+- Include temporal and geospatial patterns for dynamic fare prediction.  
+- Consider deep learning for larger datasets or more complex relationships.  
 
-Use predictive modeling to forecast high-value trips and improve fleet allocation.
+## Next Steps
+- Enhance dataset with additional relevant features.  
+- Test advanced models and validate performance on new data.  
+- Integrate model into business operations for pricing and fleet optimization.  
 
-Repository Contents
+## Repository Contents
+- `Automatidata_Multiple_Linear_Regression.ipynb` – Full analysis, model training, evaluation.  
+- `README.md` – Project summary and business insights.  
 
-Automatidata_Multiple_Linear_Regression.ipynb – Complete analysis, model training, and evaluation
-
-README.md – Project summary and business insights
-
-Conclusion
-
-This project demonstrates how regression modeling can be used to uncover pricing drivers and support data-driven decision-making in transportation services. The approach highlights the practical value of statistical modeling in real-world business contexts.
+## Conclusion
+Multiple Linear Regression effectively identifies fare drivers and supports data-driven decision-making, demonstrating the value of statistical modeling in real-world transportation services.
